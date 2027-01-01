@@ -33,7 +33,24 @@ Build locally with:
 gradle --no-daemon clean build
 ```
 
-The build produces a remapped Fabric mod JAR and a sources JAR under `build/libs/`. GitHub Actions runs the same build for changes in the pull request. A dedicated-server startup smoke test is being added as the next validation gate.
+The build produces a remapped Fabric mod JAR and a sources JAR under `build/libs/`. GitHub Actions runs the same build and a dedicated-server startup smoke test for changes in the pull request.
+
+## Validation status
+
+The recovered code has passed:
+- Java compilation of all 116 recovered classes
+- resource processing and normal JAR packaging
+- sources JAR packaging
+- Loom `remapJar`
+- dedicated-server startup on Minecraft 1.21.11 with Fabric Loader 0.18.6
+- Fabric Loader discovery of 43 mods, including the ViceCraft/Vice modules
+- VICE Core, Mobile, Economy, Identity, Tax, Shops, Property, Justice, Protection, and Stock main entrypoint initialization
+- Minecraft server ready state: `Done (4.760s)!`
+
+Still pending:
+- client launch and runtime verification of the mobile inventory screen mixin
+- regression testing against a disposable copy of an existing 0.7.2-beta world/save
+- end-to-end feature tests across the mod systems
 
 ## Compatibility policy
 
@@ -41,7 +58,7 @@ The recovered JAR still uses the legacy Fabric mod ID/name `vice` / `VICE`, and 
 
 ## Recovery caveat
 
-This is decompiled Java-like source, not the original authored source. Comments, formatting, and some local names cannot be recovered from bytecode. The reconstructed project has passed compilation and JAR remapping, but it still needs in-game regression testing against a disposable copy of an existing 0.7.2-beta world.
+This is decompiled Java-like source, not the original authored source. Comments, formatting, and some local names cannot be recovered from bytecode. Compilation and dedicated-server startup are verified, but a real client and existing-world regression test have not yet been performed.
 
 ## Original artifact integrity
 
