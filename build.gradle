@@ -21,9 +21,7 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
-    // The recovered Java was decompiled from bytecode compiled in Fabric's
-    // intermediary namespace. Keep that namespace for the first compile pass;
-    // migrate to official Mojang mappings as a separate, reviewable operation.
+    // Recovered sources are migrated from Intermediary to official Mojang mappings.
     mappings loom.officialMojangMappings()
 
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
