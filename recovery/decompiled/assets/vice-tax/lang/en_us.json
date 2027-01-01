@@ -1,0 +1,7 @@
+{
+  "item.vice-tax.tax_processor": "Tax Processor",
+  "block.vice-tax.tax_processor": "Tax Processor",
+  "message.vice-tax.notice.issued": "Tax notice issued.",
+  "message.vice-tax.notice.paid": "Tax notice paid.",
+  "message.vice-tax.customs.appeal": "Customs appeal submitted."
+}

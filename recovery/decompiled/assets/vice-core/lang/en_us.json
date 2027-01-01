@@ -1,0 +1,10 @@
+{
+  "item.vice-core.border_marker": "Border Marker",
+  "item.vice-core.territory_wand": "Territory Wand",
+  "block.vice-core.border_marker": "Border Marker",
+  "commands.vice.help": "VICE command root",
+  "commands.vice.doctor": "VICE Doctor",
+  "commands.vice.perms.allowed": "Permission allowed",
+  "commands.vice.perms.denied": "Permission denied",
+  "message.vice.codec.gameplay_unaffected": "VICE gameplay is unaffected by missing audio codecs."
+}

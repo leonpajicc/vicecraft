@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "vice-mobile:block/operator_terminal" }
+  }
+}

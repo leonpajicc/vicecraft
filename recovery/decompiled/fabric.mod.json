@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "vice",
+  "version": "0.7.2-beta",
+  "name": "VICE",
+  "description": "Versatile Infrastructure and Commerce Ecosystem: Core, Economy, Mobile, Identity, Tax, Shops, Property, Justice, and Protection in one integrated world-save scoped Fabric mod.",
+  "authors": [
+    "Leon Pajić",
+    "OpenAI"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.leon.vicecore.ViceCoreMod",
+      "com.leon.vicemobile.MobileOperatorsMod",
+      "com.leon.viceeconomy.MonetarySystemMod",
+      "com.leon.viceidentity.IdentitySystemMod",
+      "com.leon.vicetax.TaxAuthorityAddon",
+      "com.leon.viceshops.ChestShopAddonMod",
+      "com.leon.viceproperty.PropertyAddon",
+      "com.leon.vicejustice.JusticeAddon",
+      "com.leon.viceprotection.ProtectionAddon",
+      "com.leon.vicestock.StockMarketMod"
+    ],
+    "client": [
+      "com.leon.vicecore.client.ViceAuthClient",
+      "com.leon.viceidentity.IdentitySystemClient",
+      "com.leon.vicemobile.client.MobileClientStatus",
+      "com.leon.vicemobile.client.ViceMusicClient"
+    ]
+  },
+  "mixins": [
+    "vice-mobile.mixins.json"
+  ],
+  "provides": [
+    "vice-core",
+    "vice-economy",
+    "vice-mobile",
+    "vice-identity",
+    "vice-tax",
+    "vice-shops",
+    "vice-property",
+    "vice-justice",
+    "vice-protection",
+    "vice-stock",
+    "monetarysystem",
+    "mobileoperators",
+    "identitysystem",
+    "taxauthority",
+    "chestshopaddon"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.6",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "item.vice-mobile.antenna_controller": "Antenna Controller",
+  "item.vice-mobile.mobile_phone": "Mobile Phone",
+  "item.vice-mobile.operator_terminal": "Operator Terminal",
+  "item.vice-mobile.sim_card": "SIM Card",
+  "block.vice-mobile.antenna_controller": "Antenna Controller",
+  "block.vice-mobile.operator_terminal": "Operator Terminal",
+  "message.vice-mobile.codec.available": "VICE Audio Codec Pack available.",
+  "message.vice-mobile.codec.missing": "VICE Audio Codec Pack missing; gameplay is unaffected.",
+  "message.vice-mobile.music.unsupported": "Unsupported audio format.",
+  "message.vice-mobile.sim.no_sim": "No SIM inserted.",
+  "message.vice-mobile.sim.inactive": "SIM is inactive.",
+  "message.vice-mobile.coverage.none": "No mobile coverage here.",
+  "message.vice-mobile.data.empty": "You have no remaining mobile data."
+}

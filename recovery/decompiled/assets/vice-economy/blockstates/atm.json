@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vice-economy:block/atm" },
+    "facing=east": { "model": "vice-economy:block/atm", "y": 90 },
+    "facing=south": { "model": "vice-economy:block/atm", "y": 180 },
+    "facing=west": { "model": "vice-economy:block/atm", "y": 270 }
+  }
+}

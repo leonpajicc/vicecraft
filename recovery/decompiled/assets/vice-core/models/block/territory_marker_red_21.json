@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "vice-core:block/territory_marker_red_21"
+  }
+}

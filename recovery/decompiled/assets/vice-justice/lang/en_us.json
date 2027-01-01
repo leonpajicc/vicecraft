@@ -1,0 +1,7 @@
+{
+  "message.vice-justice.report.submitted": "Crime report submitted.",
+  "message.vice-justice.case.created": "Justice case created.",
+  "message.vice-justice.ruling.created": "Court ruling created.",
+  "message.vice-justice.warrant.created": "Warrant created.",
+  "message.vice-justice.border.hit": "Border wanted check matched an alert."
+}

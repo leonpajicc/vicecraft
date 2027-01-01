@@ -1,0 +1,8 @@
+{
+  "message.vice-property.registered": "Property registered.",
+  "message.vice-property.denied.company": "This property is company-owned and requires company property authority.",
+  "message.vice-property.lien.active": "Property has an active lien.",
+  "message.vice-property.mortgage.created": "Mortgage created.",
+  "message.vice-property.eviction.notice": "Eviction notice issued.",
+  "message.vice-property.zoning.updated": "Zoning updated."
+}
