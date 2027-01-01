@@ -417,7 +417,7 @@ public final class StockValuationEngine {
             case "Illiquid" -> 0.1;
             case "Thin" -> 0.05;
             default -> 0.0;
-         }
+         };
       };
    }
 
