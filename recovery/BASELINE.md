@@ -6,17 +6,16 @@
 - SHA-256: `6150dc0912c5f122b47735d0f2683dfa62e1a9e722bd5c7af56ffd592955fcde`
 - Archive entries: 1,226
 - Compiled `.class` files: 412
-- Other archive entries: 814
-- Java source files inside JAR: 0
+- Java source files in original JAR: 0
+- Minecraft version: 1.21.11
+- Fabric Loader: >=0.18.6
+- Java: >=21
 
 ## Fabric metadata observed
 
 - `id`: `vice`
 - `name`: `VICE`
 - `version`: `0.7.2-beta`
-- Minecraft dependency: `1.21.11`
-- Fabric Loader dependency: `>=0.18.6`
-- Java dependency: `>=21`
 - Fabric API dependency: `*`
 - Environment: `*`
 - Mixin config: `vice-mobile.mixins.json`
@@ -41,36 +40,47 @@ Client:
 - `com.leon.vicemobile.client.MobileClientStatus`
 - `com.leon.vicemobile.client.ViceMusicClient`
 
-## Top-level compiled package inventory
+## Recovered source inventory
 
-Counts include nested/inner class files.
+Vineflower 1.12.0 completed successfully in GitHub Actions on 2027-01-01.
 
-| Package | Class files |
+- Java source files committed: 116
+- JSON resources committed: 416
+- PNG resources committed: 297
+- Compiled classes in original JAR: 412
+- Decompiled output path: `recovery/decompiled/`
+
+The decompiler combines many inner/anonymous compiled classes into their enclosing Java source files, so the number of `.java` files is expected to be lower than the number of compiled `.class` files.
+
+### Java files by package
+
+| Package | Decompiled Java files |
 |---|---:|
-| `com.leon.vicecore` | 198 |
-| `com.leon.viceeconomy` | 43 |
-| `com.leon.vicemobile` | 47 |
-| `com.leon.viceidentity` | 20 |
-| `com.leon.vicetax` | 17 |
-| `com.leon.viceshops` | 12 |
-| `com.leon.viceproperty` | 29 |
-| `com.leon.vicejustice` | 21 |
-| `com.leon.viceprotection` | 3 |
-| `com.leon.vicestock` | 22 |
+| `com.leon.vicecore` | 62 |
+| `com.leon.viceeconomy` | 16 |
+| `com.leon.vicemobile` | 21 |
+| `com.leon.viceidentity` | 2 |
+| `com.leon.vicetax` | 1 |
+| `com.leon.viceshops` | 1 |
+| `com.leon.viceproperty` | 5 |
+| `com.leon.vicejustice` | 2 |
+| `com.leon.viceprotection` | 2 |
+| `com.leon.vicestock` | 4 |
 
-## Important recovery observations
+## Recovery observations and limitations
 
-- The JAR contains no `.java` source files and no Gradle build files.
-- The package names and some class names still use the legacy `vice` identity.
-- The JAR's class files were compiled in the Fabric intermediary mapping namespace.
-- A decompiler can recover Java-like source, but it cannot restore original comments, exact local names where debug data is absent, or original formatting.
-- Minecraft intermediary references must be remapped using the correct Yarn mappings before the project can be expected to compile cleanly.
-- The provided artifact must remain unchanged while source recovery and compatibility work proceed.
+- The original JAR contained no `.java` source files and no Gradle build files.
+- The original package names and some class names still use the legacy `vice` identity.
+- Decompiled Minecraft references are in Fabric's intermediary namespace (for example `net.minecraft.class_2960`).
+- Vineflower reconstructs Java-like source, but cannot restore original comments, exact formatting, or local names unavailable in bytecode/debug information.
+- The exact Gradle, Fabric Loom, Yarn mappings, and Fabric API dependency versions are not yet reconstructed.
+- The recovered code has not yet passed a full source compilation or in-game regression test.
+- The original JAR is preserved unchanged as the baseline.
 
 ## Next steps
 
-1. Add the original JAR at `artifacts/vice-beta-0.7.2-auth-callback-fix.jar`.
-2. Run `scripts/decompile-0.7.2.sh` (or the GitHub Actions workflow).
-3. Review all recovered classes and remap Minecraft intermediary names.
-4. Reconstruct the Loom build using the exact Fabric API/Yarn versions.
-5. Verify behavior and world-save compatibility before changing the mod ID from `vice` to `vicecraft`.
+1. Identify the exact 1.21.11 Yarn mapping artifact and remap intermediary symbols.
+2. Reconstruct Gradle + Fabric Loom and pin exact dependency versions.
+3. Compile all recovered Java files and resolve decompiler/remapping issues.
+4. Run a client/server smoke test and test on a copy of a 0.7.2-beta world.
+5. Migrate VICE identifiers to ViceCraft only after confirming world and network compatibility.
