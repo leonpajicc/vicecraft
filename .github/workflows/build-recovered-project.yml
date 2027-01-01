@@ -53,14 +53,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p run
-          printf 'eula=true\\n' > run/eula.txt
+          printf 'eula=true\n' > run/eula.txt
           LOG="$RUNNER_TEMP/vicecraft-server-smoke.log"
           set +e
           timeout 90s gradle --no-daemon runServer --args=nogui --console=plain > "$LOG" 2>&1
           status=$?
           set -e
           cat "$LOG"
-          if ! grep -qE 'Done \\([0-9.]+s\\)!' "$LOG"; then
+          if ! grep -qE 'Done \([0-9.]+s\)!' "$LOG"; then
             echo "::error::The dedicated server did not reach the ready state."
             exit 1
           fi
