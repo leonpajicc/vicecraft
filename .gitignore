@@ -1,10 +1,7 @@
-# Local baseline binaries (upload explicitly only when ready)
+# Local baseline binaries are preserved as a build/recovery input only when explicitly uploaded
 artifacts/*.jar
 
-# Decompiled output is a generated recovery artifact, reviewed before committing
-recovery/decompiled/
-
-# Local Java/Gradle output
+# Local Java/Gradle build output
 .gradle/
 build/
 out/
