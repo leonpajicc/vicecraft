@@ -24,7 +24,7 @@ dependencies {
     // The recovered Java was decompiled from bytecode compiled in Fabric's
     // intermediary namespace. Keep that namespace for the first compile pass;
     // migrate to official Mojang mappings as a separate, reviewable operation.
-    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
+    mappings loom.officialMojangMappings()
 
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
@@ -33,20 +33,13 @@ dependencies {
 sourceSets {
     main {
         java {
-            srcDirs = ["recovery/decompiled"]
+            srcDirs = ["recovery/mojang-migrated"]
         }
         resources {
             srcDirs = ["recovery/decompiled"]
             exclude "**/*.java"
             exclude "META-INF/**"
         }
-    }
-}
-
-loom {
-    mixin {
-        useLegacyMixinAp = false
-        defaultRefmapName = "vice-mobile.refmap.json"
     }
 }
 
