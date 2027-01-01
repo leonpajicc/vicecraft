@@ -69,7 +69,8 @@ public final class ViceSimulatorState {
       this.reconcilePersonDirectory();
 
       if (this.agents.isEmpty()) {
-         this.populate(DEFAULT_POPULATION, null);
+         int initialPopulation = Math.max(DEFAULT_POPULATION, Math.min(MAX_POPULATION, this.populationTarget));
+         this.populate(initialPopulation, null);
          System.out.println("[Vice Simulator] Created the default population of " + this.agents.size() + " virtual players.");
       } else {
          System.out.println("[Vice Simulator] Restored " + this.agents.size() + " persistent virtual players.");
@@ -152,6 +153,7 @@ public final class ViceSimulatorState {
          created++;
       }
 
+      directory.save();
       this.populationTarget = Math.max(this.populationTarget, this.agents.size());
       this.save();
       return created;
