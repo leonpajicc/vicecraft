@@ -1,0 +1,18 @@
+{
+  "item.vice-identity.border_gate": "Border Gate",
+  "item.vice-identity.idcard_de": "Idcard DE",
+  "item.vice-identity.idcard_hr": "Croatian ID Card",
+  "item.vice-identity.idcard_pl": "Idcard PL",
+  "item.vice-identity.idcard_sr": "Idcard SR",
+  "item.vice-identity.identity_verifier": "Identity Verifier",
+  "item.vice-identity.national_id": "National ID",
+  "item.vice-identity.passport": "Passport",
+  "item.vice-identity.passport_de": "Passport DE",
+  "item.vice-identity.passport_hr": "Croatian Passport",
+  "item.vice-identity.passport_pl": "Passport PL",
+  "item.vice-identity.passport_sr": "Passport SR",
+  "block.vice-identity.border_gate": "Border Gate",
+  "block.vice-identity.identity_verifier": "Identity Verifier",
+  "message.vice-identity.document.verified": "Document verified.",
+  "message.vice-identity.document.expiring": "Document expires soon."
+}

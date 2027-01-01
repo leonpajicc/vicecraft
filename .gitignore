@@ -1,0 +1,9 @@
+# Local caches and Gradle output
+.gradle/
+build/
+out/
+*.class
+
+# The uploaded baseline artifact is preserved in GitHub under artifacts/
+# Local copies should not be added to the source tree by accident.
+artifacts/*.jar

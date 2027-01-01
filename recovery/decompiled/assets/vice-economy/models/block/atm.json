@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/cube","textures":{"down":"vice-economy:block/atm_bottom","up":"vice-economy:block/atm_top","north":"vice-economy:block/atm_front","south":"vice-economy:block/atm_back","east":"vice-economy:block/atm_side","west":"vice-economy:block/atm_side","particle":"vice-economy:block/atm_front"}}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "vice-core:block/border_marker"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "message.vice-protection.denied": "Access denied.",
+  "message.vice-protection.required_right": "Required right",
+  "message.vice-protection.override.on": "Protection override enabled.",
+  "message.vice-protection.override.off": "Protection override disabled."
+}
