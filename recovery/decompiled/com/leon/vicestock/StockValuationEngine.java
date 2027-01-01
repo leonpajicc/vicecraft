@@ -413,17 +413,10 @@ public final class StockValuationEngine {
          case "Critical" -> 0.3;
          case "High" -> 0.18;
          case "Medium" -> 0.07;
-         default -> {
-            switch (s.liquidity) {
-               case "Illiquid":
-                  yield 0.1;
-                  break;
-               case "Thin":
-                  yield 0.05;
-                  break;
-               default:
-                  yield 0.0;
-            }
+         default -> switch (s.liquidity) {
+            case "Illiquid" -> 0.1;
+            case "Thin" -> 0.05;
+            default -> 0.0;
          }
       };
    }
