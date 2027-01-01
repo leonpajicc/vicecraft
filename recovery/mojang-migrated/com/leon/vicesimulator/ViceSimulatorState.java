@@ -129,6 +129,11 @@ public final class ViceSimulatorState {
          if (person == null || person.uuid == null || person.type != VicePersonDirectory.PersonType.SIM_PLAYER) {
             continue;
          }
+         if (person.metadata == null) {
+            person.metadata = new LinkedHashMap<>();
+         }
+         person.metadata.put("occupation", occupation);
+         person.metadata.put("viceSimulator", "1");
 
          UUID uuid = UUID.fromString(person.uuid);
          ViceSimulatorAgent agent = ViceSimulatorAgent.create(
