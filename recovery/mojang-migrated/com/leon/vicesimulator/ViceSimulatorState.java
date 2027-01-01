@@ -147,7 +147,7 @@ public final class ViceSimulatorState {
             random.nextDouble(),
             random.nextDouble()
          );
-         agent.homeDimension = this.server.overworld().dimension().location().toString();
+         agent.homeDimension = "minecraft:overworld";
          agent.lastAction = "Settled into the community as a " + occupation.toLowerCase(Locale.ROOT);
          this.agents.put(agent.uuid, agent);
          created++;
@@ -253,7 +253,7 @@ public final class ViceSimulatorState {
                   person.createdAt == null ? Instant.now().toString() : person.createdAt,
                   0.5, 0.5, 0.5
                );
-               agent.homeDimension = this.server.overworld().dimension().location().toString();
+               agent.homeDimension = "minecraft:overworld";
                return agent;
             });
             if (person.metadata != null) {
