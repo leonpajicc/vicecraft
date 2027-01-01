@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(class_437.class)
 public class ScreenMobileInventoryMixin {
    private boolean vicemobile$isInventory() {
-      return this instanceof class_490 || this instanceof class_481;
+      return (Object) this instanceof class_490 || (Object) this instanceof class_481;
    }
 
    private String vicemobile$bars(int signal) {
