@@ -2,9 +2,13 @@ name: Build recovered ViceCraft project
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/vice-simulator-runtime
   pull_request:
     branches:
       - main
+      - "recovery/**"
     paths:
       - "build.gradle"
       - "settings.gradle"
@@ -62,6 +66,14 @@ jobs:
           cat "$LOG"
           if ! grep -qE 'Done \([0-9.]+s\)!' "$LOG"; then
             echo "::error::The dedicated server did not reach the ready state."
+            exit 1
+          fi
+          if ! grep -Fq '[Vice Simulator] Runtime registered.' "$LOG"; then
+            echo "::error::Vice Simulator Fabric entrypoint did not initialize."
+            exit 1
+          fi
+          if ! grep -Fq '[Vice Simulator] Created the default population of 12 virtual players.' "$LOG"; then
+            echo "::error::Vice Simulator did not create the default virtual population."
             exit 1
           fi
           if [ "$status" -ne 0 ] && [ "$status" -ne 124 ]; then

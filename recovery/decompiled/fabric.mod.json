@@ -20,7 +20,8 @@
       "com.leon.viceproperty.PropertyAddon",
       "com.leon.vicejustice.JusticeAddon",
       "com.leon.viceprotection.ProtectionAddon",
-      "com.leon.vicestock.StockMarketMod"
+      "com.leon.vicestock.StockMarketMod",
+      "com.leon.vicesimulator.ViceSimulatorMod"
     ],
     "client": [
       "com.leon.vicecore.client.ViceAuthClient",
@@ -47,7 +48,8 @@
     "mobileoperators",
     "identitysystem",
     "taxauthority",
-    "chestshopaddon"
+    "chestshopaddon",
+    "vice-simulator"
   ],
   "depends": {
     "fabricloader": ">=0.18.6",
