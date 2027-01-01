@@ -10,15 +10,7 @@ on:
       - "settings.gradle"
       - "gradle.properties"
       - "recovery/decompiled/**"
-      - ".github/workflows/build-recovered-project.yml"
-  push:
-    branches:
-      - recovery/0.7.2-baseline
-    paths:
-      - "build.gradle"
-      - "settings.gradle"
-      - "gradle.properties"
-      - "recovery/decompiled/**"
+      - "recovery/mojang-migrated/**"
       - ".github/workflows/build-recovered-project.yml"
 
 permissions:
@@ -48,7 +40,9 @@ jobs:
         run: |
           test -f recovery/decompiled/fabric.mod.json
           test -f recovery/decompiled/vice-mobile.mixins.json
-          test "$(find recovery/decompiled -type f -name '*.java' | wc -l)" -gt 0
+          SOURCE_ROOT="recovery/decompiled"
+          if [ -d recovery/mojang-migrated ]; then SOURCE_ROOT="recovery/mojang-migrated"; fi
+          test "$(find "$SOURCE_ROOT" -type f -name '*.java' | wc -l)" -gt 0
 
       - name: Compile and remap mod JAR
         run: gradle --no-daemon clean build --stacktrace
