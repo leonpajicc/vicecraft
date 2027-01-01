@@ -1,10 +1,14 @@
 # Recovered source build strategy
 
-## Why the first build uses intermediary mappings
+## Recovery and mapping layout
 
-Vineflower reconstructed the Java source from a JAR whose Fabric manifest declared the `intermediary` mapping namespace. The source therefore references Minecraft symbols such as `net.minecraft.class_2960`, `method_60655`, and `field_...`.
+The supplied Fabric JAR was compiled in Fabric's Intermediary namespace. Vineflower 1.12.0 reconstructed Java source that refers to names such as `net.minecraft.class_2960`, `method_60655`, and `field_...`.
 
-The first build uses the official Fabric intermediary mapping artifact for Minecraft 1.21.11, so the source and Minecraft compile classpath use the same names. This avoids text-based replacement of overloaded method IDs, which would be unsafe.
+Two source trees are intentionally retained:
+- `recovery/decompiled/`: raw Intermediary decompiler output; preserved as the recovery reference.
+- `recovery/mojang-migrated/`: Java source migrated by Fabric Loom to official Mojang mappings for the same Minecraft version.
+
+Resources remain under `recovery/decompiled/`, and Gradle compiles Java files from the migrated source tree.
 
 ## Pinned build baseline
 
@@ -14,31 +18,33 @@ The first build uses the official Fabric intermediary mapping artifact for Minec
 - Fabric Loom Remap: 1.14.10
 - Fabric Loader: 0.18.6
 - Fabric API: 0.141.7+1.21.11
-- Mappings: `net.fabricmc:intermediary:1.21.11:v2`
+- Mappings: `loom.officialMojangMappings()`
 
-Loom 1.14 is the recommended line for the 1.21.11 generation. The original mod's manifest also records Fabric Loader 0.18.6+, Java 21+, Minecraft 1.21.11, Fabric Loom 1.14.10, and Gradle 9.2.1.
+## Build validation
 
-## Source-set layout
+The following stages passed in GitHub Actions:
+- Java compilation of all recovered Java sources
+- Resource processing
+- normal JAR creation
+- source JAR creation
+- Loom `remapJar` packaging
 
-The initial project compiles Java files in `recovery/decompiled/` and packages non-Java resources from the same tree. This deliberately preserves the untouched decompiler output while validation is underway.
-
-After the first successful compile, the project can be normalized into:
-- `src/main/java/`
-- `src/main/resources/`
-
-The raw recovery tree should remain archived for provenance until the normalized source has been diffed and verified.
+The output distribution retained the original `vice` mod ID and legacy resources. A dedicated-server startup smoke test is the next validation stage; compile success alone does not prove every runtime entrypoint or mixin is sound.
 
 ## Mixin handling
 
-The recovered mixin targets use intermediary names. The Loom build emits a refmap named `vice-mobile.refmap.json` and applies modern Tiny Remapper-based Mixin remapping. The Mixin target and injector must still be runtime-tested in a real client.
+The recovered mobile inventory mixin was migrated to Mojang types and method names:
+- `Screen` target class
+- `render` tail injection
+- `GuiGraphics` render context
+- inventory and creative inventory screen type checks
 
-## Mapping migration plan
+The obsolete explicit refmap entry was removed. Loom 1.14's default Mixin remapping is used during the remap task. Client runtime behavior still needs an actual client test.
 
-After the intermediary build is green:
-1. Make a complete branch snapshot and keep the 1.21.11 dependency fixed.
-2. Use Loom's `migrateMappings` task to move the source to official Mojang mappings for 1.21.11.
-3. Review Mixin targets, reflective lookups, string-based class/member names, and any missed references.
-4. Compile the Mojang-mapped project and run client/server smoke tests.
-5. Only after that consider Minecraft 26.1 or later.
+## Compatibility policy
 
-Do not rename the mod ID from `vice` or any `vice-*` resource namespaces in this phase. Namespace changes can affect existing world data, packet channels, registries, and saved identifiers.
+Do not rename the mod ID from `vice` or any `vice-*` resource namespaces yet. Namespaces can affect world data, registries, packet channels, and saved identifiers. The VICE-to-ViceCraft identity migration is a separate compatibility project and should follow testing on a copy of a real 0.7.2-beta save.
+
+## Future Minecraft upgrade
+
+Keep Minecraft at 1.21.11 until the recovered 0.7.2 behavior and save compatibility are validated. Later upgrades should be isolated from the decompilation and mapping recovery work.
