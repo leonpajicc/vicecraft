@@ -2,45 +2,51 @@
 
 ViceCraft is the continuation of the original VICE Minecraft mod. It is maintained separately from the VICE game engine.
 
-## Recovery status
+## Current recovered development baseline
 
-The 0.7.2-beta binary has been decompiled with Vineflower 1.12.0. The recovered output is committed under [`recovery/decompiled/`](recovery/decompiled/).
+The original `0.7.2-beta` Fabric JAR has been decompiled and reconstructed into a reproducible Gradle project.
 
-Recovered output currently includes:
-- 116 Java source files (inner and anonymous classes are generally reconstructed inside their enclosing source files)
-- 416 JSON resource files
-- 297 PNG resource files
-- Fabric metadata and mixin configuration
+- Original binary: `artifacts/vice-beta-0.7.2-auth-callback-fix.jar`
+- Raw Vineflower recovery: `recovery/decompiled/` (Intermediary namespace)
+- Migrated Java source: `recovery/mojang-migrated/` (official Mojang mappings)
+- Recovered Java files: 116
+- Recovered JSON resources: 416
+- Recovered PNG resources: 297
 
-The original JAR is preserved at `artifacts/vice-beta-0.7.2-auth-callback-fix.jar`.
+The raw Intermediary source and original JAR are retained unchanged as recovery references.
 
-## Important build limitation
+## Build configuration
 
-This is a best-effort decompilation, not the original authored source. Minecraft references remain in the intermediary namespace (for example, `net.minecraft.class_2960`), and the original Gradle/Loom build files were not present in the JAR. The recovered files are therefore **not yet a verified, buildable source project**.
+| Component | Version |
+|---|---|
+| Minecraft | 1.21.11 |
+| Java | 21 |
+| Gradle | 9.2.1 |
+| Fabric Loom Remap | 1.14.10 |
+| Fabric Loader | 0.18.6 |
+| Fabric API | 0.141.7+1.21.11 |
+| Mappings | Official Mojang mappings |
 
-Next engineering steps:
-1. Remap intermediary Minecraft symbols against the exact 1.21.11 Yarn mappings.
-2. Reconstruct Gradle + Fabric Loom configuration and exact dependencies.
-3. Compile the recovered code and resolve decompiler/remapping issues.
-4. Test the mod against a disposable copy of a 0.7.2-beta world.
-5. Only then migrate identifiers and namespaces from legacy VICE to ViceCraft, preserving save compatibility.
+Build locally with:
 
-## Verified baseline
+```bash
+gradle --no-daemon clean build
+```
 
-- Artifact version: `0.7.2-beta`
-- Minecraft: `1.21.11`
-- Fabric Loader: `0.18.6+`
-- Java: `21+`
-- Compiled class files in original JAR: `412`
-- Original JAR archive entries: `1,226`
-- Original JAR SHA-256: `6150dc0912c5f122b47735d0f2683dfa62e1a9e722bd5c7af56ffd592955fcde`
-- Legacy Fabric mod ID/name in the artifact: `vice` / `VICE`
+The build produces a remapped Fabric mod JAR and a sources JAR under `build/libs/`. GitHub Actions runs the same build for changes in the pull request. A dedicated-server startup smoke test is being added as the next validation gate.
 
-See [recovery/BASELINE.md](recovery/BASELINE.md) for the inspected metadata and package inventory.
+## Compatibility policy
 
-## Project rules
+The recovered JAR still uses the legacy Fabric mod ID/name `vice` / `VICE`, and the existing Java packages and resource namespaces still use `vice`. This is intentional for now. Changing mod IDs, registry identifiers, network channels, or saved-data keys can break existing worlds and clients. The identity migration will be handled separately after save compatibility is mapped and tested.
 
-- Keep ViceCraft independent from the VICE game engine.
-- Preserve the original 0.7.2-beta artifact as an immutable recovery baseline.
-- Do not change the mod ID or resource namespaces until compatibility implications for existing worlds and saves are understood.
-- Treat decompiler output as recovered source requiring review and validation, not as the original authored source.
+## Recovery caveat
+
+This is decompiled Java-like source, not the original authored source. Comments, formatting, and some local names cannot be recovered from bytecode. The reconstructed project has passed compilation and JAR remapping, but it still needs in-game regression testing against a disposable copy of an existing 0.7.2-beta world.
+
+## Original artifact integrity
+
+- SHA-256: `6150dc0912c5f122b47735d0f2683dfa62e1a9e722bd5c7af56ffd592955fcde`
+- Original compiled classes: 412
+- Original archive entries: 1,226
+
+See [recovery/BASELINE.md](recovery/BASELINE.md) and [recovery/BUILD-STRATEGY.md](recovery/BUILD-STRATEGY.md) for implementation and validation details.
