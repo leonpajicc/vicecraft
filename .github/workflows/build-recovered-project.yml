@@ -2,9 +2,13 @@ name: Build recovered ViceCraft project
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/vice-simulator-runtime
   pull_request:
     branches:
       - main
+      - "recovery/**"
     paths:
       - "build.gradle"
       - "settings.gradle"
