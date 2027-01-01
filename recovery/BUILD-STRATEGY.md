@@ -20,16 +20,19 @@ Resources remain under `recovery/decompiled/`, and Gradle compiles Java files fr
 - Fabric API: 0.141.7+1.21.11
 - Mappings: `loom.officialMojangMappings()`
 
-## Build validation
+## Build and runtime validation
 
-The following stages passed in GitHub Actions:
-- Java compilation of all recovered Java sources
-- Resource processing
+The following stages have passed in GitHub Actions:
+- Java compilation of all recovered Java source
+- resource processing
 - normal JAR creation
 - source JAR creation
 - Loom `remapJar` packaging
+- dedicated-server startup on Minecraft 1.21.11
 
-The output distribution retained the original `vice` mod ID and legacy resources. A dedicated-server startup smoke test is the next validation stage; compile success alone does not prove every runtime entrypoint or mixin is sound.
+The dedicated server loaded 43 mods, initialized all 10 VICE main entrypoints, and reached Minecraft's ready message (`Done (4.760s)!`).
+
+This verifies the main server entrypoints and server-side bootstrap. It does not validate the client-only mobile inventory mixin or existing world-save compatibility.
 
 ## Mixin handling
 
