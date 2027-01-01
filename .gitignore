@@ -1,0 +1,11 @@
+# Local baseline binaries (upload explicitly only when ready)
+artifacts/*.jar
+
+# Decompiled output is a generated recovery artifact, reviewed before committing
+recovery/decompiled/
+
+# Local Java/Gradle output
+.gradle/
+build/
+out/
+*.class
