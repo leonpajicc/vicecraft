@@ -48,8 +48,8 @@ The decompiler combines many inner/anonymous compiled classes into their enclosi
 
 ### Source trees
 
-- `recovery/decompiled/`: untouched Vineflower output in Fabric Intermediary names.
-- `recovery/mojang-migrated/`: Loom-migrated Java source using official Mojang mappings.
+- `recovery/decompiled/`: raw Vineflower output in Fabric Intermediary names; retained unchanged.
+- `recovery/mojang-migrated/`: Java source migrated by Loom to official Mojang mappings for Minecraft 1.21.11.
 - Resources remain under `recovery/decompiled/` and are packaged from there.
 
 The original JAR is retained in `artifacts/`.
@@ -68,9 +68,22 @@ The original JAR is retained in `artifacts/`.
 
 The recovered source compiled and the mod JAR was remapped successfully in GitHub Actions. The output contains 412 class files and 1,226 total archive entries. The built distribution retains the original `vice` mod ID and `VICE` display name.
 
+## Runtime validation
+
+A dedicated-server smoke test passed on the Mojang-mapped build.
+
+- Minecraft 1.21.11
+- Fabric Loader 0.18.6
+- Fabric API 0.141.7+1.21.11
+- Fabric Loader discovered 43 mods
+- All 10 VICE main entrypoints logged successful initialization
+- Minecraft reached ready state: `Done (4.760s)!`
+
+This confirms the recovered main entrypoints can initialize on a dedicated server. It does not test the client-only mobile inventory mixin or existing world-save compatibility.
+
 ## Mixin migration
 
-The mobile inventory mixin was migrated from intermediary names to Mojang-mapped types:
+The recovered mobile inventory mixin was migrated from intermediary names to Mojang-mapped types:
 - `class_437` -> `Screen`
 - `class_332` -> `GuiGraphics`
 - `method_25394` -> `render`
@@ -82,12 +95,13 @@ The legacy explicit refmap entry was removed from `vice-mobile.mixins.json`; Loo
 
 - Decompilation cannot restore original comments, formatting, or local names absent from bytecode.
 - Package names and VICE internal identifiers remain unchanged.
-- The build's compile and remap stages are verified; dedicated-server startup and world-save regression tests are separate validation gates.
+- The client launch and GUI mixin still need runtime testing.
+- Existing world/save compatibility has not been tested against a user world; test only on a disposable copy.
 - No changes have been made to `main`.
 
 ## Next validation steps
 
-1. Complete a dedicated-server startup smoke test on the current Mojang-mapped build.
+1. Launch a client and verify the mobile inventory status mixin.
 2. Load a disposable copy of a 0.7.2-beta world and inspect registry/data compatibility.
 3. Exercise key features across the core, economy, mobile, identity, tax, shops, property, justice, protection, and stock systems.
 4. Only then plan a separate VICE-to-ViceCraft identifier migration.
