@@ -1,0 +1,63 @@
+name: Build recovered ViceCraft project
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "build.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
+      - "recovery/decompiled/**"
+      - ".github/workflows/build-recovered-project.yml"
+  push:
+    branches:
+      - recovery/0.7.2-baseline
+    paths:
+      - "build.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
+      - "recovery/decompiled/**"
+      - ".github/workflows/build-recovered-project.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Gradle 9.2.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.1"
+
+      - name: Verify recovered source and metadata
+        shell: bash
+        run: |
+          test -f recovery/decompiled/fabric.mod.json
+          test -f recovery/decompiled/vice-mobile.mixins.json
+          test "$(find recovery/decompiled -type f -name '*.java' | wc -l)" -gt 0
+
+      - name: Compile and remap mod JAR
+        run: gradle --no-daemon clean build --stacktrace
+
+      - name: Upload build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: vicecraft-0.7.2-recovered-build
+          path: |
+            build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30

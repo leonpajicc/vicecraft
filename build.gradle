@@ -1,0 +1,81 @@
+plugins {
+    id "net.fabricmc.fabric-loom-remap" version "1.14.10"
+    id "maven-publish"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven {
+        name = "Fabric"
+        url = "https://maven.fabricmc.net/"
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+    // The recovered Java was decompiled from bytecode compiled in Fabric's
+    // intermediary namespace. Keep that namespace for the first compile pass;
+    // migrate to official Mojang mappings as a separate, reviewable operation.
+    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ["recovery/decompiled"]
+        }
+        resources {
+            srcDirs = ["recovery/decompiled"]
+            exclude "**/*.java"
+            exclude "META-INF/**"
+        }
+    }
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = false
+        defaultRefmapName = "vice-mobile.refmap.json"
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+processResources {
+    inputs.property "version", project.version
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+}
