@@ -5,9 +5,10 @@ on:
   push:
     paths:
       - "artifacts/vice-beta-0.7.2-auth-callback-fix.jar"
+      - ".github/workflows/recover-0.7.2.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   decompile:
@@ -41,6 +42,9 @@ jobs:
           java -jar vineflower.jar --folder \
             artifacts/vice-beta-0.7.2-auth-callback-fix.jar \
             recovery/decompiled
+          JAVA_COUNT="$(find recovery/decompiled -type f -name '*.java' | wc -l | tr -d ' ')"
+          echo "Recovered Java source files: $JAVA_COUNT"
+          test "$JAVA_COUNT" -gt 0
 
       - name: Upload recovered source artifact
         uses: actions/upload-artifact@v4
@@ -49,3 +53,15 @@ jobs:
           path: recovery/decompiled/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Commit recovered source to recovery branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery/decompiled/
+          if git diff --cached --quiet; then
+            echo "Recovered source is unchanged; no commit needed."
+          else
+            git commit -m "Recover ViceCraft 0.7.2 Java sources"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
